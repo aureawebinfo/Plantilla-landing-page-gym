@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iron Peak - Transforma tu Cuerpo, Potencia tu Vida</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración personalizada de colores y fuentes -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              // Paleta principal: Energía (rojo/naranja) y Fuerza (azul/gris)
+              primary: {
+                50: "#fef2f2",
+                100: "#fee2e2",
+                500: "#ef4444", // Rojo energético
+                600: "#dc2626",
+                700: "#b91c1c",
+              },
+              secondary: {
+                50: "#eff6ff",
+                100: "#dbeafe",
+                500: "#3b82f6", // Azul confiable
+                600: "#2563eb",
+                700: "#1d4ed8",
+              },
+              neutral: {
+                800: "#262626",
+                900: "#171717",
+                950: "#0a0a0a",
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              heading: ["Montserrat", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <!-- Fuentes de Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Íconos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Estilos CSS personalizados adicionales */
+      .hero-gradient {
+        background: linear-gradient(
+          135deg,
+          rgba(239, 68, 68, 0.1) 0%,
+          rgba(59, 130, 246, 0.1) 100%
+        );
+      }
+      .btn-primary {
+        transition: all 0.3s ease;
+        box-shadow:
+          0 4px 6px -1px rgba(239, 68, 68, 0.3),
+          0 2px 4px -1px rgba(239, 68, 68, 0.2);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 10px 15px -3px rgba(239, 68, 68, 0.4),
+          0 4px 6px -2px rgba(239, 68, 68, 0.2);
+      }
+      .btn-secondary {
+        transition: all 0.3s ease;
+      }
+      .btn-secondary:hover {
+        transform: translateY(-2px);
+      }
+      .feature-card,
+      .trainer-card,
+      .membership-card {
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .feature-card:hover,
+      .trainer-card:hover,
+      .membership-card:hover {
+        transform: translateY(-5px);
+      }
+      .mobile-menu {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease;
+      }
+      .mobile-menu.active {
+        max-height: 500px;
+      }
+      /* Animación de entrada para elementos */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fadeInUp {
+        animation: fadeInUp 0.6s ease forwards;
+      }
+      .delay-100 {
+        animation-delay: 0.1s;
+      }
+      .delay-200 {
+        animation-delay: 0.2s;
+      }
+      .delay-300 {
+        animation-delay: 0.3s;
+      }
+    </style>
+  </head>
+  <body class="font-sans text-neutral-900">
+    <!-- Header / Navegación -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+      <div
+        class="container mx-auto px-4 py-4 flex justify-between items-center"
+      >
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 flex items-center justify-center"
+          >
+            <i class="fas fa-dumbbell text-white text-lg"></i>
+          </div>
+          <span class="font-heading text-2xl font-black tracking-tight"
+            >IRON <span class="text-primary-600">PEAK</span></span
+          >
+        </a>
+
+        <!-- Navegación Desktop -->
+        <nav class="hidden md:flex space-x-8">
+          <a
+            href="#inicio"
+            class="font-medium hover:text-primary-600 transition"
+            >Inicio</a
+          >
+          <a
+            href="#servicios"
+            class="font-medium hover:text-primary-600 transition"
+            >Servicios</a
+          >
+          <a
+            href="#entrenadores"
+            class="font-medium hover:text-primary-600 transition"
+            >Entrenadores</a
+          >
+          <a
+            href="#membresias"
+            class="font-medium hover:text-primary-600 transition"
+            >Membresías</a
+          >
+          <a
+            href="#testimonios"
+            class="font-medium hover:text-primary-600 transition"
+            >Testimonios</a
+          >
+        </nav>
+
+        <!-- Botón CTA Desktop -->
+        <div class="hidden md:block">
+          <a
+            href="#membresias"
+            class="btn-primary bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-primary-700"
+          >
+            Únete Hoy
+          </a>
+        </div>
+
+        <!-- Botón menú móvil -->
+        <button
+          id="mobileMenuButton"
+          class="md:hidden text-neutral-800 text-2xl"
+        >
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <!-- Menú móvil (oculto por defecto) -->
+      <div id="mobileMenu" class="mobile-menu md:hidden bg-white border-t">
+        <div class="container mx-auto px-4 py-6 flex flex-col space-y-4">
+          <a
+            href="#inicio"
+            class="font-medium py-2 hover:text-primary-600 transition"
+            >Inicio</a
+          >
+          <a
+            href="#servicios"
+            class="font-medium py-2 hover:text-primary-600 transition"
+            >Servicios</a
+          >
+          <a
+            href="#entrenadores"
+            class="font-medium py-2 hover:text-primary-600 transition"
+            >Entrenadores</a
+          >
+          <a
+            href="#membresias"
+            class="font-medium py-2 hover:text-primary-600 transition"
+            >Membresías</a
+          >
+          <a
+            href="#testimonios"
+            class="font-medium py-2 hover:text-primary-600 transition"
+            >Testimonios</a
+          >
+          <a
+            href="#membresias"
+            class="btn-primary bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg text-center hover:bg-primary-700 mt-4"
+          >
+            Únete Hoy
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sección Hero / Principal -->
+    <section id="inicio" class="hero-gradient pt-16 md:pt-24 pb-20 md:pb-32">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col lg:flex-row items-center">
+          <!-- Texto principal -->
+          <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12 animate-fadeInUp">
+            <h1
+              class="font-heading text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-6"
+            >
+              TRANSFORMA TU <span class="text-primary-600">CUERPO</span>,
+              POTENCIA TU <span class="text-secondary-600">VIDA</span>
+            </h1>
+            <p class="text-lg md:text-xl text-neutral-700 mb-8">
+              En <span class="font-bold">Iron Peak</span> no solo construyes
+              músculo, construyes disciplina, confianza y una versión más fuerte
+              de ti mismo. Únete a nuestra comunidad y alcanza tu máximo
+              potencial.
+            </p>
+            <div
+              class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4"
+            >
+              <a
+                href="#membresias"
+                class="btn-primary bg-primary-600 text-white font-semibold py-4 px-8 rounded-lg text-center hover:bg-primary-700"
+              >
+                <i class="fas fa-bolt mr-2"></i> Comienza Tu Prueba Gratis
+              </a>
+              <a
+                href="#servicios"
+                class="btn-secondary border-2 border-neutral-800 text-neutral-800 font-semibold py-4 px-8 rounded-lg text-center hover:bg-neutral-800 hover:text-white"
+              >
+                <i class="fas fa-play-circle mr-2"></i> Ver Servicios
+              </a>
+            </div>
+            <div class="mt-10 flex items-center space-x-8">
+              <div>
+                <p class="text-3xl font-bold text-primary-600">500+</p>
+                <p class="text-neutral-600">Miembros Activos</p>
+              </div>
+              <div>
+                <p class="text-3xl font-bold text-secondary-600">15</p>
+                <p class="text-neutral-600">Entrenadores Expertos</p>
+              </div>
+              <div>
+                <p class="text-3xl font-bold text-primary-600">24/7</p>
+                <p class="text-neutral-600">Horario de Acceso</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Imagen Hero (con enlace a Unsplash) -->
+          <div class="lg:w-1/2 animate-fadeInUp delay-100">
+            <a
+              href="https://unsplash.com/es/fotos/persona-a-punto-de-levantar-la-barbilla-WvDYdXDzkhs"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block overflow-hidden rounded-2xl shadow-2xl transform hover:scale-[1.02] transition duration-500"
+            >
+              <img
+                src="img/img-hero.jpg"
+                alt="Atleta levantando pesas en el gimnasio"
+                class="w-full h-auto object-cover"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-neutral-900/70 to-transparent p-6 text-white"
+              >
+                <p class="text-sm">
+                  <i class="fas fa-camera mr-1"></i> Foto de Unsplash: Atleta en
+                  acción
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Servicios -->
+    <section id="servicios" class="py-20 bg-neutral-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16 animate-fadeInUp">
+          <h2 class="font-heading text-3xl md:text-4xl font-black mb-4">
+            NUESTROS <span class="text-primary-600">SERVICIOS</span>
+          </h2>
+          <p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+            Ofrecemos programas especializados para todos los niveles, desde
+            principiantes hasta atletas avanzados[citation:4].
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Servicio 1 -->
+          <div
+            class="feature-card bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl border border-neutral-100 animate-fadeInUp delay-100"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-primary-100 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-dumbbell text-primary-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Entrenamiento de Fuerza</h3>
+            <p class="text-neutral-600 mb-6">
+              Equipo de última generación y áreas designadas para levantamiento
+              de pesas, powerlifting y desarrollo de fuerza máxima.
+            </p>
+            <a
+              href="https://unsplash.com/es/fotos/hombre-en-topless-en-pantalones-cortos-negros-sentado-en-barra-negra-y-plateada-9dzWZQWZMdE"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block"
+            >
+              <img
+                src="img/img-serv1.jpg"
+                alt="Área de entrenamiento de fuerza"
+                class="w-full h-48 object-cover rounded-lg mb-4"
+              />
+            </a>
+          </div>
+
+          <!-- Servicio 2 -->
+          <div
+            class="feature-card bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl border border-neutral-100 animate-fadeInUp delay-200"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-secondary-100 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-heartbeat text-secondary-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Cardio & Resistencia</h3>
+            <p class="text-neutral-600 mb-6">
+              Zona cardio completa con cintas, bicicletas elípticas, escaladoras
+              y equipos de entrenamiento en circuito.
+            </p>
+            <a
+              href="https://unsplash.com/es/fotos/mujer-sosteniendo-cuerdas-marrones-U5kQvbQWoG0"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block"
+            >
+              <img
+                src="img/img-serv2.jpg"
+                alt="Zona de cardio del gimnasio"
+                class="w-full h-48 object-cover rounded-lg mb-4"
+              />
+            </a>
+          </div>
+
+          <!-- Servicio 3 -->
+          <div
+            class="feature-card bg-white p-8 rounded-2xl shadow-lg hover:shadow-xl border border-neutral-100 animate-fadeInUp delay-300"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-primary-100 flex items-center justify-center mb-6"
+            >
+              <i class="fas fa-users text-primary-600 text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-bold mb-4">Clases Grupales</h3>
+            <p class="text-neutral-600 mb-6">
+              Más de 50 clases semanales incluyendo HIIT, spinning, yoga,
+              cross-training y programas especializados para todos los niveles.
+            </p>
+            <a
+              href="https://unsplash.com/es/fotos/grupo-de-mujeres-haciendo-yoga-gJtDg6WfMlQ"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-block"
+            >
+              <img
+                src="img/img-serv3.jpg"
+                alt="Clase grupal en el gimnasio"
+                class="w-full h-48 object-cover rounded-lg mb-4"
+              />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Entrenadores -->
+    <section id="entrenadores" class="py-20">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="font-heading text-3xl md:text-4xl font-black mb-4">
+            NUESTROS <span class="text-secondary-600">ENTRENADORES</span>
+          </h2>
+          <p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+            Conoce al equipo de profesionales certificados que te guiarán en tu
+            transformación[citation:4].
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Entrenador 1 -->
+          <div
+            class="trainer-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl"
+          >
+            <a
+              href="https://unsplash.com/es/fotos/hombre-con-pantalones-cortos-negros-y-camiseta-sin-mangas-negra-haciendo-push-up-0HlI76m4jxU"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="img/img-ent1.jpg"
+                alt="Entrenador Marco Rodríguez"
+                class="w-full h-64 object-cover"
+              />
+            </a>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-1">Marco Rodríguez</h3>
+              <p class="text-primary-600 font-medium mb-4">
+                Especialista en Fuerza & Acondicionamiento
+              </p>
+              <p class="text-neutral-600 mb-4">
+                10+ años de experiencia. Certificado NSCA, ex-competidor de
+                powerlifting.
+              </p>
+              <div class="flex space-x-3">
+                <a href="#" class="text-neutral-400 hover:text-primary-600"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a href="#" class="text-neutral-400 hover:text-primary-600"
+                  ><i class="fab fa-facebook"></i
+                ></a>
+                <a href="#" class="text-neutral-400 hover:text-primary-600"
+                  ><i class="fab fa-twitter"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Entrenador 2 -->
+          <div
+            class="trainer-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl"
+          >
+            <a
+              href="https://unsplash.com/es/fotos/una-mujer-en-una-cinta-de-correr-en-un-gimnasio-WEfD8q8oz7U"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="img/img-ent2.jpg"
+                alt="Entrenadora Ana García"
+                class="w-full h-64 object-cover"
+              />
+            </a>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-1">Ana García</h3>
+              <p class="text-primary-600 font-medium mb-4">
+                Especialista en Nutrición & Fitness Funcional
+              </p>
+              <p class="text-neutral-600 mb-4">
+                Nutricionista deportiva certificada. Especializada en
+                transformaciones corporales.
+              </p>
+              <div class="flex space-x-3">
+                <a href="#" class="text-neutral-400 hover:text-primary-600"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a href="#" class="text-neutral-400 hover:text-primary-600"
+                  ><i class="fab fa-facebook"></i
+                ></a>
+                <a href="#" class="text-neutral-400 hover:text-primary-600"
+                  ><i class="fab fa-youtube"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Entrenador 3 -->
+          <div
+            class="trainer-card bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl"
+          >
+            <a
+              href="https://unsplash.com/es/fotos/hombre-en-camiseta-sin-mangas-gris-haciendo-ejercicio-sosteniendo-el-peso-dentro-del-gimnasio-OgfQZQzZ050"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="img/img-ent3.jpg"
+                alt="Entrenador Carlos Méndez"
+                class="w-full h-64 object-cover"
+              />
+            </a>
+            <div class="p-6">
+              <h3 class="text-xl font-bold mb-1">Carlos Méndez</h3>
+              <p class="text-primary-600 font-medium mb-4">
+                Especialista en HIIT & Pérdida de Peso
+              </p>
+              <p class="text-neutral-600 mb-4">
+                Creador del programa "Transformación 90". Entrenador certificado
+                ACE y NASM.
+              </p>
+              <div class="flex space-x-3">
+                <a href="#" class="text-neutral-400 hover:text-primary-600"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a href="#" class="text-neutral-400 hover:text-primary-600"
+                  ><i class="fab fa-tiktok"></i
+                ></a>
+                <a href="#" class="text-neutral-400 hover:text-primary-600"
+                  ><i class="fab fa-twitter"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Testimonios -->
+    <section id="testimonios" class="py-20 bg-neutral-900 text-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="font-heading text-3xl md:text-4xl font-black mb-4">
+            LO QUE DICEN <span class="text-primary-400">NUESTROS MIEMBROS</span>
+          </h2>
+          <p class="text-lg text-neutral-300 max-w-2xl mx-auto">
+            La prueba social es fundamental para construir
+            confianza[citation:2][citation:5]. Estas son algunas experiencias
+            reales.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Testimonio 1 -->
+          <div class="bg-neutral-800 p-8 rounded-2xl">
+            <div class="flex items-center mb-6">
+              <img
+                src=""
+                alt="Foto de Javier López"
+                class="w-12 h-12 rounded-full mr-4 object-cover"
+              />
+              <div>
+                <h4 class="font-bold">Javier López</h4>
+                <p class="text-neutral-400 text-sm">Miembro desde 2022</p>
+              </div>
+            </div>
+            <p class="text-neutral-300 italic mb-4">
+              "Perdí 18kg en 6 meses con el programa de Carlos. No solo cambié
+              mi cuerpo, cambié mi mentalidad. Iron Peak es más que un gimnasio,
+              es una familia."
+            </p>
+            <div class="text-primary-400">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+
+          <!-- Testimonio 2 -->
+          <div class="bg-neutral-800 p-8 rounded-2xl">
+            <div class="flex items-center mb-6">
+              <img
+                src=""
+                alt="Foto de Sofía Martínez"
+                class="w-12 h-12 rounded-full mr-4 object-cover"
+              />
+              <div>
+                <h4 class="font-bold">Sofía Martínez</h4>
+                <p class="text-neutral-400 text-sm">Miembro desde 2023</p>
+              </div>
+            </div>
+            <p class="text-neutral-300 italic mb-4">
+              "Las clases grupales son increíbles. La energía, la música y los
+              instructores me mantienen motivada. He ganado fuerza y confianza
+              que nunca pensé posible."
+            </p>
+            <div class="text-primary-400">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+            </div>
+          </div>
+
+          <!-- Testimonio 3 -->
+          <div class="bg-neutral-800 p-8 rounded-2xl">
+            <div class="flex items-center mb-6">
+              <img
+                src=""
+                alt="Foto de Diego Ramírez"
+                class="w-12 h-12 rounded-full mr-4 object-cover"
+              />
+              <div>
+                <h4 class="font-bold">Diego Ramírez</h4>
+                <p class="text-neutral-400 text-sm">Miembro desde 2021</p>
+              </div>
+            </div>
+            <p class="text-neutral-300 italic mb-4">
+              "Como atleta master, necesitaba un lugar que entendiera mis
+              necesidades. Los entrenadores personalizaron mi rutina y hoy, a
+              mis 52 años, estoy en la mejor forma de mi vida."
+            </p>
+            <div class="text-primary-400">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Membresías -->
+    <section id="membresias" class="py-20">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <h2 class="font-heading text-3xl md:text-4xl font-black mb-4">
+            ELIGE TU <span class="text-primary-600">MEMBRESÍA</span>
+          </h2>
+          <p class="text-lg text-neutral-600 max-w-2xl mx-auto">
+            Planes flexibles diseñados para adaptarse a tus objetivos y
+            presupuesto[citation:8].
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <!-- Plan Básico -->
+          <div
+            class="membership-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl border border-neutral-200"
+          >
+            <div class="text-center mb-8">
+              <h3 class="text-2xl font-bold mb-2">BÁSICO</h3>
+              <div class="flex justify-center items-baseline mb-4">
+                <span class="text-4xl font-black">$29</span>
+                <span class="text-neutral-500 ml-2">/mes</span>
+              </div>
+              <p class="text-neutral-600">
+                Acceso a zona de cardio y peso libre
+              </p>
+            </div>
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>Acceso 5 días a la semana</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>Uso de vestidores</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>Wi-Fi gratuito</span>
+              </li>
+              <li class="flex items-center text-neutral-400">
+                <i class="fas fa-times mr-3"></i>
+                <span>Clases grupales</span>
+              </li>
+              <li class="flex items-center text-neutral-400">
+                <i class="fas fa-times mr-3"></i>
+                <span>Entrenador personal</span>
+              </li>
+            </ul>
+            <a
+              href="#"
+              class="btn-secondary block w-full text-center border-2 border-neutral-800 text-neutral-800 font-semibold py-3 px-6 rounded-lg hover:bg-neutral-800 hover:text-white"
+            >
+              Seleccionar Plan
+            </a>
+          </div>
+
+          <!-- Plan Pro (Destacado) -->
+          <div
+            class="membership-card bg-white rounded-2xl p-8 shadow-2xl hover:shadow-2xl border-2 border-primary-500 relative transform scale-105"
+          >
+            <div
+              class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-primary-600 text-white py-2 px-6 rounded-full font-bold"
+            >
+              MÁS POPULAR
+            </div>
+            <div class="text-center mb-8 pt-4">
+              <h3 class="text-2xl font-bold mb-2">PRO</h3>
+              <div class="flex justify-center items-baseline mb-4">
+                <span class="text-4xl font-black">$49</span>
+                <span class="text-neutral-500 ml-2">/mes</span>
+              </div>
+              <p class="text-neutral-600">Acceso completo + clases grupales</p>
+            </div>
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>Acceso ilimitado 24/7</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>Todas las clases grupales</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>1 sesión de entrenador/mes</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>Acceso a sauna</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>Plan nutricional básico</span>
+              </li>
+            </ul>
+            <a
+              href="#"
+              class="btn-primary block w-full text-center bg-primary-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-primary-700"
+            >
+              Seleccionar Plan
+            </a>
+          </div>
+
+          <!-- Plan Premium -->
+          <div
+            class="membership-card bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl border border-neutral-200"
+          >
+            <div class="text-center mb-8">
+              <h3 class="text-2xl font-bold mb-2">PREMIUM</h3>
+              <div class="flex justify-center items-baseline mb-4">
+                <span class="text-4xl font-black">$89</span>
+                <span class="text-neutral-500 ml-2">/mes</span>
+              </div>
+              <p class="text-neutral-600">Experiencia fitness completa</p>
+            </div>
+            <ul class="space-y-4 mb-8">
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>Todos los beneficios PRO</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>4 sesiones de entrenador/mes</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>Plan nutricional personalizado</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>Acceso a área VIP</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-check text-green-500 mr-3"></i>
+                <span>Evaluaciones mensuales</span>
+              </li>
+            </ul>
+            <a
+              href="#"
+              class="btn-secondary block w-full text-center border-2 border-neutral-800 text-neutral-800 font-semibold py-3 px-6 rounded-lg hover:bg-neutral-800 hover:text-white"
+            >
+              Seleccionar Plan
+            </a>
+          </div>
+        </div>
+
+        <!-- Garantía -->
+        <div
+          class="mt-16 text-center max-w-3xl mx-auto p-8 bg-primary-50 rounded-2xl"
+        >
+          <i class="fas fa-shield-alt text-primary-600 text-4xl mb-4"></i>
+          <h3 class="text-2xl font-bold mb-4">Garantía de Satisfacción</h3>
+          <p class="text-neutral-700">
+            Si en tus primeros 30 días no estás completamente satisfecho con tu
+            progreso, te devolvemos el 100% de tu dinero. Sin preguntas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section
+      class="py-16 bg-gradient-to-r from-primary-600 to-secondary-600 text-white"
+    >
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="font-heading text-3xl md:text-4xl font-black mb-6">
+          ¿LISTO PARA TU <span class="text-neutral-900">TRANSFORMACIÓN</span>?
+        </h2>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">
+          Tu viaje fitness comienza con un solo paso. Obtén 7 días de prueba
+          gratuita sin compromiso.
+        </p>
+        <div
+          class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6"
+        >
+          <a
+            href="#"
+            class="bg-white text-neutral-900 font-bold py-4 px-10 rounded-lg hover:bg-neutral-100 transition"
+          >
+            <i class="fas fa-calendar-check mr-2"></i> Agendar Visita
+          </a>
+          <a
+            href="tel:+34123456789"
+            class="bg-transparent border-2 border-white text-white font-bold py-4 px-10 rounded-lg hover:bg-white/10 transition"
+          >
+            <i class="fas fa-phone mr-2"></i> Llamar Ahora: +34 123 456 789
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-neutral-950 text-white py-12">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <!-- Logo y descripción -->
+          <div class="md:col-span-1">
+            <a href="#" class="flex items-center space-x-2 mb-6">
+              <div
+                class="w-10 h-10 rounded-full bg-gradient-to-r from-primary-500 to-secondary-500 flex items-center justify-center"
+              >
+                <i class="fas fa-dumbbell text-white text-lg"></i>
+              </div>
+              <span class="font-heading text-2xl font-black tracking-tight"
+                >IRON <span class="text-primary-400">PEAK</span></span
+              >
+            </a>
+            <p class="text-neutral-400 mb-6">
+              Transformando vidas a través del fitness desde 2010. Tu salud es
+              nuestra prioridad.
+            </p>
+            <div class="flex space-x-4">
+              <a href="#" class="text-neutral-400 hover:text-primary-400"
+                ><i class="fab fa-instagram text-xl"></i
+              ></a>
+              <a href="#" class="text-neutral-400 hover:text-primary-400"
+                ><i class="fab fa-facebook text-xl"></i
+              ></a>
+              <a href="#" class="text-neutral-400 hover:text-primary-400"
+                ><i class="fab fa-tiktok text-xl"></i
+              ></a>
+              <a href="#" class="text-neutral-400 hover:text-primary-400"
+                ><i class="fab fa-youtube text-xl"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Enlaces rápidos -->
+          <div>
+            <h4 class="text-xl font-bold mb-6">Enlaces Rápidos</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#inicio"
+                  class="text-neutral-400 hover:text-white transition"
+                  >Inicio</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#servicios"
+                  class="text-neutral-400 hover:text-white transition"
+                  >Servicios</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#entrenadores"
+                  class="text-neutral-400 hover:text-white transition"
+                  >Entrenadores</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#membresias"
+                  class="text-neutral-400 hover:text-white transition"
+                  >Membresías</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Horario -->
+          <div>
+            <h4 class="text-xl font-bold mb-6">Horario</h4>
+            <ul class="space-y-3 text-neutral-400">
+              <li class="flex justify-between">
+                <span>Lun - Vie:</span>
+                <span>5:00 - 23:00</span>
+              </li>
+              <li class="flex justify-between">
+                <span>Sábado:</span>
+                <span>7:00 - 21:00</span>
+              </li>
+              <li class="flex justify-between">
+                <span>Domingo:</span>
+                - <span>8:00 - 20:00</span>
+              </li>
+              <li class="flex justify-between">
+                <span>Área 24/7:</span>
+                <span>Acceso total</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contacto -->
+          <div>
+            <h4 class="text-xl font-bold mb-6">Contacto</h4>
+            <ul class="space-y-3 text-neutral-400">
+              <li class="flex items-start">
+                <i class="fas fa-map-marker-alt mr-3 mt-1 text-primary-400"></i>
+                <span>Calle del Fitness, 123<br />28010 Madrid, España</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-phone mr-3 text-primary-400"></i>
+                <span>+34 123 456 789</span>
+              </li>
+              <li class="flex items-center">
+                <i class="fas fa-envelope mr-3 text-primary-400"></i>
+                <span>info@ironpeak.com</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-neutral-800 mt-12 pt-8 text-center text-neutral-500 text-sm"
+        >
+          <p>
+            &copy; 2026 Plantilla por
+            <a
+              href="https://aurea-web.com/Index"
+              class="hover:text-white transition"
+              >Aurea Web</a
+            >. Todos los derechos reservados. |
+            <a href="#" class="hover:text-white transition"
+              >Política de Privacidad</a
+            >
+            |
+            <a href="#" class="hover:text-white transition"
+              >Términos y Condiciones</a
+            >
+          </p>
+          <p class="mt-2">
+            Las imágenes utilizadas en este sitio son de
+            <a
+              href="https://unsplash.com"
+              target="_blank"
+              class="text-primary-400 hover:text-primary-300 transition"
+              >Unsplash</a
+            >
+            y están enlazadas a sus respectivas fuentes.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript para funcionalidades -->
+    <script>
+      // Menú móvil
+      document.addEventListener("DOMContentLoaded", function () {
+        const mobileMenuButton = document.getElementById("mobileMenuButton");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        if (mobileMenuButton && mobileMenu) {
+          mobileMenuButton.addEventListener("click", function () {
+            mobileMenu.classList.toggle("active");
+
+            // Cambiar ícono
+            const icon = mobileMenuButton.querySelector("i");
+            if (mobileMenu.classList.contains("active")) {
+              icon.classList.remove("fa-bars");
+              icon.classList.add("fa-times");
+            } else {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          });
+
+          // Cerrar menú al hacer clic en un enlace
+          const mobileLinks = mobileMenu.querySelectorAll("a");
+          mobileLinks.forEach((link) => {
+            link.addEventListener("click", function () {
+              mobileMenu.classList.remove("active");
+              const icon = mobileMenuButton.querySelector("i");
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            });
+          });
+        }
+
+        // Animación de entrada para elementos
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: "0px 0px -50px 0px",
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("animate-fadeInUp");
+            }
+          });
+        }, observerOptions);
+
+        // Observar elementos para animación
+        const animatedElements = document.querySelectorAll(
+          ".feature-card, .trainer-card, .membership-card, .text-center",
+        );
+        animatedElements.forEach((el) => {
+          observer.observe(el);
+        });
+
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            const href = this.getAttribute("href");
+
+            if (href === "#") return;
+
+            e.preventDefault();
+            const targetElement = document.querySelector(href);
+
+            if (targetElement) {
+              window.scrollTo({
+                top: targetElement.offsetTop - 80,
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
